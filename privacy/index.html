@@ -14,7 +14,7 @@
   <script src="../assets/site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Bỏ qua đến nội dung chính</a>
+  <a class="skip" href="#main" data-vi="Bỏ qua đến nội dung chính" data-en="Skip to main content">Bỏ qua đến nội dung chính</a>
 
   <header class="site-header">
     <nav class="nav container" aria-label="Điều hướng chính">
@@ -24,11 +24,11 @@
       </a>
       <button class="menu-button" aria-expanded="false" aria-controls="main-menu">Menu</button>
       <div class="nav-links" id="main-menu">
-        <a href="../#quy-trinh">Cách hoạt động</a>
-        <a href="../#mo-phong">Mô phỏng AI</a>
-        <a href="../#he-sinh-thai">Tính năng</a>
-        <a href="../support/">Hỗ trợ</a>
-        <a href="../terms/">Điều khoản</a>
+        <a href="../#quy-trinh" data-vi="Cách hoạt động" data-en="How It Works">Cách hoạt động</a>
+        <a href="../#mo-phong" data-vi="Mô phỏng AI" data-en="AI Demo">Mô phỏng AI</a>
+        <a href="../#he-sinh-thai" data-vi="Tính năng" data-en="Features">Tính năng</a>
+        <a href="../support/" data-vi="Hỗ trợ" data-en="Support">Hỗ trợ</a>
+        <a href="../terms/" data-vi="Điều khoản" data-en="Terms">Điều khoản</a>
       </div>
     </nav>
   </header>
@@ -36,9 +36,9 @@
   <main id="main">
     <section class="legal-hero">
       <div class="container">
-        <div class="eyebrow">Chính Sách Chính Thức · Effective Date: 28/04/2026</div>
-        <h1>Chính Sách Quyền Riêng Tư / Privacy Policy</h1>
-        <p class="lede">
+        <div class="eyebrow" data-vi="Chính Sách Chính Thức · Effective Date: 28/04/2026" data-en="Official Policy · Effective Date: 28/04/2026">Chính Sách Chính Thức · Effective Date: 28/04/2026</div>
+        <h1 data-vi="Chính Sách Quyền Riêng Tư / Privacy Policy" data-en="Privacy Policy">Chính Sách Quyền Riêng Tư / Privacy Policy</h1>
+        <p class="lede" data-vi-html='Ứng dụng <strong>MacroShot</strong> được phát triển bởi <strong>Harry To (Tô Gia Huy)</strong> ("Nhà cung cấp dịch vụ / Service Provider") dưới dạng dịch vụ Miễn phí ("AS IS").' data-en-html='The <strong>MacroShot</strong> application is developed by <strong>Harry To (To Gia Huy)</strong> ("Service Provider") as a Free service ("AS IS").'>
           Ứng dụng <strong>MacroShot</strong> được phát triển bởi <strong>Harry To (Tô Gia Huy)</strong> ("Nhà cung cấp dịch vụ / Service Provider") dưới dạng dịch vụ Miễn phí ("AS IS").
         </p>
 
@@ -54,7 +54,7 @@
 
         <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
           <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfkfOYF7XD1ssR72S_Ib4PZiCYGVyLqi0vvT-VX6r54H1uurA/viewform" target="_blank" rel="noopener noreferrer" style="background:var(--ink); border-color:var(--ink);">
-            <span>Biểu mẫu Yêu cầu Xóa Dữ liệu (Form)</span>
+            <span data-vi="Biểu mẫu Yêu cầu Xóa Dữ liệu (Form)" data-en="Data Deletion Request Form">Biểu mẫu Yêu cầu Xóa Dữ liệu (Form)</span>
           </a>
           <a class="btn btn-secondary" href="mailto:giahuyto3107@gmail.com">
             <span>Email: giahuyto3107@gmail.com</span>
@@ -310,9 +310,9 @@
       <div class="footer-links-group">
         <a href="https://play.google.com/store/apps/details?id=com.togiahuy.macroshot&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" style="font-weight:750; color:var(--green-dark);">Google Play Store</a>
         <a href="https://www.instagram.com/macroshot_app/" target="_blank" rel="noopener noreferrer">Instagram (@macroshot_app)</a>
-        <a href="../support/">Hỗ trợ</a>
-        <a href="./">Quyền riêng tư</a>
-        <a href="../terms/">Điều khoản</a>
+        <a href="../support/" data-vi="Hỗ trợ" data-en="Support">Hỗ trợ</a>
+        <a href="./" data-vi="Quyền riêng tư" data-en="Privacy Policy">Quyền riêng tư</a>
+        <a href="../terms/" data-vi="Điều khoản" data-en="Terms">Điều khoản</a>
       </div>
     </div>
   </footer>
@@ -325,6 +325,15 @@
       const panelVi = document.getElementById('panel-vi');
       const panelEn = document.getElementById('panel-en');
 
+      function applyTranslations(lang) {
+        document.querySelectorAll('[data-vi][data-en]').forEach(function(el) {
+          el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-vi');
+        });
+        document.querySelectorAll('[data-vi-html][data-en-html]').forEach(function(el) {
+          el.innerHTML = el.getAttribute(lang === 'en' ? 'data-en-html' : 'data-vi-html');
+        });
+      }
+
       function switchLang(lang) {
         if (lang === 'en') {
           btnVi.classList.remove('active');
@@ -333,6 +342,7 @@
           btnEn.setAttribute('aria-selected', 'true');
           panelVi.classList.remove('active');
           panelEn.classList.add('active');
+          applyTranslations('en');
           window.location.hash = '#en';
         } else {
           btnEn.classList.remove('active');
@@ -341,6 +351,7 @@
           btnVi.setAttribute('aria-selected', 'true');
           panelEn.classList.remove('active');
           panelVi.classList.add('active');
+          applyTranslations('vi');
           window.location.hash = '#vi';
         }
       }
