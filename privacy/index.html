@@ -70,6 +70,7 @@
         <a href="#vi-tong-quan">1. Tổng quan & Chủ sở hữu</a>
         <a href="#vi-thu-thap">2. Thu thập & Sử dụng Thông tin</a>
         <a href="#vi-quyen-thiet-bi">3. Quyền truy cập Thiết bị</a>
+        <a href="#vi-vi-tri" style="padding-left:12px;">Dữ liệu Vị trí (Location)</a>
         <a href="#vi-ai">4. Công nghệ Trí tuệ Nhân tạo</a>
         <a href="#vi-ben-thu-ba">5. Truy cập của Bên thứ ba</a>
         <a href="#vi-opt-out">6. Quyền Hủy Đăng ký (Opt-Out)</a>
@@ -94,7 +95,7 @@
           <li>Hệ điều hành được cài đặt trên thiết bị di động của bạn.</li>
         </ul>
         <p>
-          Ứng dụng <strong>KHÔNG</strong> thu thập thông tin vị trí địa lý chính xác (precise location) của thiết bị di động.
+          Ứng dụng <strong>KHÔNG</strong> theo dõi vị trí nền (background location) của thiết bị di động. Ứng dụng chỉ yêu cầu quyền vị trí khi bạn chủ động sử dụng tính năng <em>Tìm nhà hàng gần đây (Find Nearby Restaurants)</em>, như mô tả tại mục Dữ liệu Vị trí bên dưới.
         </p>
         <p>
           Để mang lại trải nghiệm tốt hơn trong quá trình sử dụng Ứng dụng, Nhà cung cấp dịch vụ có thể yêu cầu bạn cung cấp một số thông tin nhận dạng cá nhân nhất định, bao gồm nhưng không giới hạn ở: <strong>Họ tên của bạn, địa chỉ email, số điện thoại, User ID, hình ảnh món ăn, thông tin sức khỏe và thể hình (như cân nặng, chỉ số BMI, nhật ký dinh dưỡng) và nhật ký sự cố/thiết bị (crash logs)</strong>. Thông tin mà Nhà cung cấp dịch vụ yêu cầu sẽ được lưu giữ và sử dụng như được mô tả trong chính sách quyền riêng tư này.
@@ -110,6 +111,17 @@
         <p>
           Hình ảnh được xử lý an toàn và không bị chia sẻ với các bên thứ ba không được ủy quyền. Bạn có thể thu hồi các quyền này bất kỳ lúc nào thông qua phần Cài đặt trên thiết bị của mình.
         </p>
+
+        <h3 id="vi-vi-tri">Dữ liệu Vị trí (Location Data)</h3>
+        <p>
+          Khi bạn sử dụng tính năng <strong>Tìm nhà hàng gần đây (Find Nearby Restaurants)</strong>, MacroShot chỉ yêu cầu quyền truy cập vị trí của thiết bị khi bạn đang mở và sử dụng ứng dụng (<em>When In Use</em>). Chúng tôi <strong>không</strong> theo dõi vị trí của bạn ở chế độ nền và <strong>không</strong> chia sẻ vị trí của bạn với người dùng khác.
+        </p>
+        <ul>
+          <li><strong>Cách chúng tôi sử dụng:</strong> Tọa độ thiết bị của bạn được chuyển đổi ngược (reverse-geocoded) thành tên khu vực dễ đọc để hiển thị trong ứng dụng và được làm tròn (đến 3 chữ số thập phân, tương đương lưới khoảng 111 m) khi gửi đến máy chủ backend của chúng tôi (<code>POST /api/v1/geo/nearby-restaurants</code>) để tìm các nhà hàng gần bạn phù hợp với món ăn đã chọn.</li>
+          <li><strong>Dịch vụ bên thứ ba:</strong> Kết quả nhà hàng và mã hóa địa lý (geocoding) có thể sử dụng <strong>OpenStreetMap</strong> và <strong>Geoapify</strong>. Nếu bạn nhấn <em>Xem trên Bản đồ (View on Maps)</em>, bạn sẽ được chuyển hướng đến ứng dụng/trang web bản đồ bên ngoài (Google Maps hoặc OpenStreetMap) và chịu sự điều chỉnh bởi chính sách quyền riêng tư của dịch vụ đó.</li>
+          <li><strong>Lưu trữ & thời gian lưu giữ:</strong> Tọa độ vị trí chỉ được sử dụng để xử lý yêu cầu tìm kiếm nhà hàng gần đây của bạn và không được lưu trữ vĩnh viễn gắn với tài khoản của bạn.</li>
+          <li><strong>Quản lý quyền truy cập:</strong> Bạn có thể thu hồi quyền truy cập vị trí bất kỳ lúc nào trong cài đặt thiết bị (ví dụ: <em>iOS Settings → MacroShot → Location</em> hoặc <em>Android Settings → Apps → MacroShot → Permissions → Location</em>). Việc từ chối quyền vị trí chỉ ảnh hưởng đến tính năng tìm nhà hàng gần đây; việc theo dõi bữa ăn và các tính năng cốt lõi khác vẫn hoạt động bình thường.</li>
+        </ul>
 
         <h2 id="vi-ai">4. Công nghệ Trí tuệ Nhân tạo (AI Technologies)</h2>
         <p>
@@ -191,6 +203,7 @@
         <a href="#en-policy">Privacy Policy Overview</a>
         <a href="#en-collection">Information Collection & Use</a>
         <a href="#en-permissions">Device Permissions</a>
+        <a href="#en-location">Location Data</a>
         <a href="#en-third-party">Third Party Access</a>
         <a href="#en-opt-out">Opt-Out Rights</a>
         <a href="#en-deletion">Account & Data Deletion</a>
@@ -213,7 +226,7 @@
           <li>The time spent on the Application</li>
           <li>The operating system you use on your mobile device</li>
         </ul>
-        <p>The Application does not gather precise information about the location of your mobile device.</p>
+        <p>The Application does not track your mobile device's location in the background. It only requests location access while you are actively using the <em>Find Nearby Restaurants</em> feature, as described in the Location Data section below.</p>
         <p>
           The Application uses Artificial Intelligence (AI) technologies to enhance user experience and provide certain features. The AI components may process user data to deliver personalized content, recommendations, or automated functionalities. All AI processing is performed in accordance with this privacy policy and applicable laws. If you have questions about the AI features or data processing, please contact the Service Provider.
         </p>
@@ -228,6 +241,17 @@
         <p>
           To provide core functionalities, the Application may request permission to access your device's <strong>Camera and Photo Library</strong>. This access is strictly used to allow you to take or upload photos of your food for the AI-powered recognition and calorie tracking features. Images are processed securely and are not shared with unauthorized third parties. You can revoke these permissions at any time through your device's settings.
         </p>
+
+        <h2 id="en-location">Location Data</h2>
+        <p>
+          When you use the <strong>Find Nearby Restaurants</strong> feature, MacroShot requests access to your device's location solely while you are actively using the app (<em>When In Use</em>). We do not track your location in the background and do not share your location with other users.
+        </p>
+        <ul>
+          <li><strong>How we use it:</strong> Your device coordinates are reverse-geocoded into a readable area label for display in the app and rounded (to 3 decimal places, approximately a 111 m grid) when sent to our backend (<code>POST /api/v1/geo/nearby-restaurants</code>) to find nearby restaurants matching your selected meal.</li>
+          <li><strong>Third-party services:</strong> Restaurant and geocoding results may rely on <strong>OpenStreetMap</strong> and <strong>Geoapify</strong>. If you tap <em>View on Maps</em>, you are directed to an external maps app/website (Google Maps or OpenStreetMap), which is governed by its own privacy policy.</li>
+          <li><strong>Retention & storage:</strong> Location coordinates are used only to fulfill your search request and are not permanently stored with your account.</li>
+          <li><strong>Managing permission:</strong> You can revoke location access at any time in your device settings (e.g., <em>iOS Settings → MacroShot → Location</em> or <em>Android Settings → Apps → MacroShot → Permissions → Location</em>). Declining location access only affects the nearby restaurant search feature; meal tracking and other core features remain available.</li>
+        </ul>
 
         <h2 id="en-third-party">Third Party Access</h2>
         <p>
